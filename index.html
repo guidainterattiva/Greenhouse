@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Green House — Guest Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E2318;--bg-card:#173B27;--bg-lift:#1E4A31;--bg-high:#255C3C;
+  --teal:#4C9A6A;--teal-dim:#2E6B47;
+  --gold:#C4922A;--gold-lt:#D4AA50;
+  --white:#FFFFFF;
+  --text-dim:rgba(255,255,255,.55);--text-soft:rgba(255,255,255,.32);
+  --line:rgba(255,255,255,.08);
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;font-family:'Jost',sans-serif;background:var(--bg);color:var(--white);max-width:430px;margin:0 auto;overflow:hidden}
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+
+/* SCREENS */
+.screen{display:none;flex-direction:column;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.screen.active{display:flex;animation:fadeUp .3s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+/* ══ LANDING ══ */
+#landing{background:var(--bg);padding:52px 22px 60px;overflow-y:auto;justify-content:center;align-items:center;text-align:center}
+.landing-logo{width:190px;height:260px;border-radius:32px;object-fit:cover;margin-bottom:26px;border:1px solid var(--line);box-shadow:0 14px 38px rgba(0,0,0,.4)}
+.landing-eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+.landing-title{font-family:'Playfair Display',serif;font-size:38px;font-weight:400;line-height:1.05;margin-bottom:8px}
+.landing-title em{font-style:italic;color:var(--gold-lt)}
+.landing-sub{font-size:12px;color:var(--text-dim);letter-spacing:.8px;margin-bottom:28px}
+
+.apt-card{background:var(--bg-card);border:1px solid var(--line);border-radius:22px;padding:20px;width:100%;position:relative;overflow:hidden}
+.apt-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 90% 10%,rgba(76,154,106,.15),transparent 55%);pointer-events:none}
+.lang-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative;z-index:1}
+.lang-btn{display:flex;align-items:center;gap:8px;background:var(--bg-lift);border:1px solid var(--line);border-radius:12px;padding:11px 12px;cursor:pointer;width:100%;transition:background .18s,border-color .18s}
+.lang-btn:active{background:var(--bg-high);border-color:var(--teal)}
+.lang-flag{font-size:20px;flex-shrink:0}
+.lang-name{font-size:12px;font-weight:600;display:block;color:#FFFFFF}
+.lang-sub{font-size:10px;color:rgba(255,255,255,.55);display:block}
+.lang-arrow{margin-left:auto;color:rgba(255,255,255,.4);font-size:13px;flex-shrink:0}
+
+/* ══ GUIDE WRAPPER ══ */
+#guide{flex-direction:column;overflow:hidden;background:#EFF1EC}
+#guide.active{display:flex}
+#guide .tab-content{background:#EFF1EC}
+#guide .page-header{background:#EFF1EC}
+#guide .page-header .ph-title{color:#17201A}
+#guide .page-header .ph-eyebrow{color:var(--teal-dim)}
+#guide .section-title{color:#17201A}
+#guide .section-sub{color:rgba(23,32,26,.55)}
+#guide .tab-body{background:#EFF1EC}
+.bottom-nav{background:var(--bg-card);border-top:1px solid var(--line);display:flex;flex-shrink:0;padding:8px 0 20px}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;padding:4px 2px}
+.nav-btn .n-ico{font-size:21px;transition:transform .2s}
+.nav-btn .n-lbl{font-size:9px;font-weight:600;letter-spacing:.7px;text-transform:uppercase;color:var(--text-dim);transition:color .2s}
+.nav-btn.active .n-lbl{color:var(--teal)}
+.nav-btn.active .n-ico{transform:translateY(-2px)}
+
+.tab-content{display:none;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;flex-direction:column}
+.tab-content.active{display:flex;animation:fadeUp .22s ease}
+
+/* ── HOME ── */
+.home-hero{position:relative;overflow:hidden;padding:50px 22px 26px;background:linear-gradient(155deg,var(--bg) 0%,var(--teal-dim) 100%);flex-shrink:0}
+.home-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(76,154,106,.28),transparent 58%);pointer-events:none}
+.home-hero::after{content:'';position:absolute;bottom:-55px;right:-55px;width:210px;height:210px;border-radius:50%;border:1px solid rgba(76,154,106,.12);pointer-events:none}
+.hero-back{position:absolute;top:13px;left:13px;background:rgba(255,255,255,.08);border:none;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-dim);font-size:17px;z-index:2}
+.hero-logo{position:absolute;top:13px;right:13px;width:44px;height:44px;border-radius:11px;object-fit:cover;z-index:2;border:1px solid rgba(255,255,255,.2)}
+.hero-badge{display:inline-flex;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:100px;padding:5px 13px;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim);margin-bottom:12px;position:relative;z-index:1}
+.hero-title{font-family:'Playfair Display',serif;font-size:42px;font-weight:400;line-height:1;position:relative;z-index:1;margin-bottom:2px}
+.hero-title em{display:block;font-style:italic;color:var(--gold-lt)}
+.hero-addr{font-size:13px;color:var(--text-dim);margin-bottom:22px;position:relative;z-index:1}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);background:rgba(0,0,0,.28);border-radius:14px;overflow:hidden;border:1px solid var(--line);position:relative;z-index:1}
+.hero-stat{padding:11px 6px;text-align:center;border-right:1px solid var(--line)}
+.hero-stat:last-child{border-right:none}
+.stat-ico{font-size:18px;margin-bottom:3px}
+.stat-lbl{font-size:8px;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:2px}
+.stat-val{font-size:12px;font-weight:600}
+
+.welcome-card{margin:14px 14px 0;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.welcome-wrap-outer{background:#EFF1EC;padding:0 0 4px}
+.wc-title{font-size:15px;font-weight:600;margin-bottom:7px}
+.wc-text{font-size:13px;line-height:1.72;color:var(--text-dim);margin-bottom:13px}
+.wc-author{display:inline-flex;align-items:center;gap:6px;background:rgba(196,146,42,.14);border:1px solid rgba(196,146,42,.28);border-radius:100px;padding:5px 13px;font-size:12px;color:var(--gold-lt);font-weight:500}
+
+.explore-section{padding:18px 14px 8px;background:#EFF1EC}
+.section-title{font-family:'Playfair Display',serif;font-size:21px;font-weight:400;margin-bottom:3px}
+.section-sub{font-size:12px;color:var(--text-dim);margin-bottom:14px}
+.exp-list{display:flex;flex-direction:column;gap:9px}
+.exp-item{display:flex;align-items:center;gap:14px;background:#FFFFFF;border:1px solid rgba(23,32,26,.1);border-radius:14px;padding:14px 16px;cursor:pointer;transition:background .18s,border-color .18s}
+.exp-item:active{background:#EFF1EC;border-color:var(--teal)}
+.exp-ico{width:42px;height:42px;border-radius:12px;background:rgba(76,154,106,.12);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.exp-text{flex:1}
+.exp-label{font-size:14px;font-weight:500;display:block;line-height:1.2;color:#17201A}
+.exp-sublabel{font-size:11px;color:rgba(23,32,26,.5);display:block;margin-top:2px}
+.exp-arrow{color:var(--teal);font-size:16px;flex-shrink:0}
+
+.page-header{padding:28px 18px 18px;background:var(--bg);flex-shrink:0;position:relative;border-bottom:1px solid var(--line)}
+.page-header::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--teal),transparent)}
+.ph-eyebrow{font-size:9px;letter-spacing:2.8px;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+.ph-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:400}
+.tab-body{padding:14px 14px 50px}
+
+.t-card{background:#FFFFFF;border:1px solid rgba(23,32,26,.1);border-radius:var(--radius);padding:16px;margin-bottom:10px}
+.t-card-label{font-size:9px;letter-spacing:2.3px;text-transform:uppercase;color:var(--teal-dim);margin-bottom:11px;font-weight:500}
+.t-card p{font-size:13px;line-height:1.75;color:rgba(23,32,26,.65)}
+.t-card strong{color:#17201A}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(23,32,26,.08)}
+.info-row:last-child{border-bottom:none;padding-bottom:0}
+.ir-label{font-size:12px;color:rgba(23,32,26,.5)}
+.ir-value{font-size:13px;font-weight:500;color:#17201A}
+
+.maps-big-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--teal-dim);border:none;border-radius:14px;color:white;font-family:'Jost',sans-serif;font-size:13px;font-weight:600;padding:14px;width:100%;cursor:pointer;text-decoration:none;transition:opacity .2s;letter-spacing:.5px;margin-top:4px}
+.maps-big-btn:active{opacity:.75}
+
+.wifi-card{background:linear-gradient(135deg,var(--teal-dim),#0D2016);border:1px solid rgba(76,154,106,.3);border-radius:var(--radius);padding:22px;margin-bottom:10px;text-align:center}
+.wifi-ico{font-size:34px;margin-bottom:10px}
+.wifi-net{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:3px}
+.wifi-name{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:12px;word-break:break-all}
+.wifi-tip{font-size:13px;color:rgba(255,255,255,.7);line-height:1.65}
+
+.rule-item{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid rgba(23,32,26,.08)}
+.rule-item:last-child{border-bottom:none;padding-bottom:0}
+.rule-n{font-family:'Playfair Display',serif;font-size:27px;color:var(--teal-dim);line-height:1;flex-shrink:0;width:22px;text-align:right;margin-top:-2px}
+.rule-title{font-size:13px;font-weight:500;margin-bottom:3px;color:#17201A}
+.rule-desc{font-size:13px;line-height:1.6;color:rgba(23,32,26,.6)}
+
+.space-card{background:#FFFFFF;border:1px solid rgba(23,32,26,.1);border-radius:var(--radius);padding:16px;margin-bottom:10px}
+.sc-header{display:flex;align-items:center;gap:10px;margin-bottom:9px;padding-bottom:9px;border-bottom:1px solid rgba(23,32,26,.08)}
+.sc-ico{font-size:20px}
+.sc-name{font-family:'Playfair Display',serif;font-size:19px;color:#17201A}
+.sc-desc{font-size:13px;line-height:1.68;color:rgba(23,32,26,.62);margin-bottom:9px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{background:rgba(76,154,106,.1);border:1px solid rgba(76,154,106,.28);border-radius:100px;padding:4px 10px;font-size:11px;color:#215337}
+.photo-slot{background:repeating-linear-gradient(45deg,rgba(23,32,26,.04),rgba(23,32,26,.04) 10px,rgba(23,32,26,.07) 10px,rgba(23,32,26,.07) 20px);border:1px dashed rgba(23,32,26,.2);border-radius:14px;height:120px;display:flex;align-items:center;justify-content:center;font-size:11px;color:rgba(23,32,26,.4);margin-bottom:10px;text-align:center;padding:8px}
+
+.place-card{background:#FFFFFF;border:1px solid rgba(23,32,26,.1);border-radius:var(--radius);padding:15px;margin-bottom:10px;display:flex;gap:13px}
+.place-dot{width:7px;height:7px;border-radius:50%;background:var(--teal);flex-shrink:0;margin-top:6px}
+.place-name{font-family:'Playfair Display',serif;font-size:19px;margin-bottom:4px;color:#17201A}
+.place-desc{font-size:13px;line-height:1.65;color:rgba(23,32,26,.6);margin-bottom:7px}
+.place-how{font-size:12px;line-height:1.6;color:rgba(23,32,26,.55);margin-bottom:8px;padding:9px 11px;background:rgba(76,154,106,.08);border-radius:9px;border-left:2px solid var(--teal)}
+.maps-btn{display:inline-flex;align-items:center;gap:5px;background:var(--teal-dim);border:none;border-radius:100px;color:white;font-family:'Jost',sans-serif;font-size:10px;font-weight:500;letter-spacing:.8px;text-transform:uppercase;padding:7px 13px;cursor:pointer;text-decoration:none;transition:opacity .2s}
+.maps-btn:active{opacity:.75}
+
+.resto-card{background:#FFFFFF;border:1px solid rgba(23,32,26,.1);border-radius:var(--radius);overflow:hidden;margin-bottom:10px}
+.resto-top{height:65px;display:flex;align-items:center;justify-content:center;font-size:30px;position:relative}
+.resto-type-badge{position:absolute;bottom:7px;right:9px;font-size:9px;letter-spacing:1.3px;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.resto-body{padding:13px 15px 15px}
+.resto-name{font-family:'Playfair Display',serif;font-size:19px;margin-bottom:2px;color:#17201A}
+.resto-type{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:var(--teal-dim);margin-bottom:7px}
+.resto-desc{font-size:13px;line-height:1.65;color:rgba(23,32,26,.6);margin-bottom:11px}
+.resto-footer{display:flex;align-items:center;justify-content:space-between}
+.guide-btn{display:inline-flex;align-items:center;gap:5px;background:var(--teal-dim);border:none;border-radius:100px;color:white;font-family:'Jost',sans-serif;font-size:10px;font-weight:500;letter-spacing:.8px;text-transform:uppercase;padding:7px 13px;cursor:pointer;text-decoration:none;transition:opacity .2s}
+.guide-btn:active{opacity:.75}
+
+.move-card{background:#FFFFFF;border:1px solid rgba(23,32,26,.1);border-radius:var(--radius);padding:15px;margin-bottom:10px;display:flex;gap:13px;align-items:flex-start}
+.move-ico{width:42px;height:42px;border-radius:13px;background:rgba(76,154,106,.1);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.move-title{font-size:13px;font-weight:600;margin-bottom:3px;color:#17201A}
+.move-desc{font-size:13px;line-height:1.65;color:rgba(23,32,26,.6)}
+
+.contact-bar{background:linear-gradient(135deg,var(--teal-dim),#0E2318);border:1px solid rgba(76,154,106,.28);border-radius:var(--radius);padding:16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden}
+.contact-bar::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 85%,rgba(76,154,106,.18),transparent 55%);pointer-events:none}
+.cb-text{position:relative;z-index:1}
+.cb-lbl{font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(255,255,255,.38);margin-bottom:2px}
+.cb-name{font-family:'Playfair Display',serif;font-size:17px;color:#FFFFFF}
+.cb-btn{position:relative;z-index:1;background:var(--gold);border:none;border-radius:100px;color:white;font-family:'Jost',sans-serif;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:9px 14px;cursor:pointer;font-weight:500;text-decoration:none;display:flex;align-items:center;gap:5px;transition:opacity .2s}
+.cb-btn:active{opacity:.75}
+
+.sos-card{background:#FFFFFF;border:1px solid rgba(23,32,26,.1);border-radius:var(--radius);padding:13px 15px;margin-bottom:8px;display:flex;align-items:center;gap:13px}
+.sos-ico{width:42px;height:42px;border-radius:13px;border:1px solid rgba(23,32,26,.1);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.sos-name{font-size:13px;font-weight:500;margin-bottom:2px;color:#17201A}
+.sos-desc{font-size:11px;color:rgba(23,32,26,.5)}
+.call-btn{display:flex;align-items:center;gap:4px;background:var(--bg-card);border:1px solid var(--line);border-radius:100px;color:white;font-family:'Jost',sans-serif;font-size:11px;font-weight:500;padding:7px 11px;cursor:pointer;text-decoration:none;white-space:nowrap;margin-left:auto;transition:opacity .2s}
+.call-btn:active{opacity:.75}
+
+.step-item{display:flex;gap:15px;padding:14px 0;border-bottom:1px solid rgba(23,32,26,.08)}
+.step-item:last-child{border-bottom:none;padding-bottom:0}
+.step-n{font-family:'Playfair Display',serif;font-size:30px;color:var(--teal-dim);line-height:1;flex-shrink:0;width:24px;text-align:right;margin-top:-4px}
+.step-title{font-size:13px;font-weight:500;margin-bottom:3px;color:#17201A}
+.step-desc{font-size:13px;line-height:1.65;color:rgba(23,32,26,.6)}
+
+.svc-row{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px solid rgba(23,32,26,.08)}
+.svc-row:last-child{border-bottom:none;padding-bottom:0}
+.svc-ico{font-size:18px;flex-shrink:0;margin-top:1px}
+.svc-title{font-size:13px;font-weight:500;margin-bottom:2px;color:#17201A}
+.svc-desc{font-size:12px;color:rgba(23,32,26,.58);line-height:1.6}
+
+.reveal-btn{display:inline-flex;align-items:center;gap:7px;background:rgba(76,154,106,.1);border:1px solid rgba(76,154,106,.3);border-radius:100px;color:var(--teal-dim);font-family:'Jost',sans-serif;font-size:12px;font-weight:600;padding:8px 14px;cursor:pointer;margin:6px 6px 4px 0}
+.reveal-btn .rb-plus{font-size:15px;line-height:1;transition:transform .2s}
+.reveal-btn.open .rb-plus{transform:rotate(45deg)}
+.reveal-imgs{display:none;gap:8px;margin:8px 0 4px;flex-wrap:wrap}
+.reveal-imgs.open{display:flex}
+.reveal-imgs img{width:100%;border-radius:12px;border:1px solid rgba(23,32,26,.1);display:block}
+.reveal-imgs.two img{width:calc(50% - 4px)}
+.reveal-imgs video{width:100%;border-radius:12px;display:block;background:#000}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ══ LANDING ══ -->
+<div id="landing" class="screen active">
+  <img class="landing-logo" src="https://ik.imagekit.io/2gkrpnbbol/Green%20house/IMG-20260704-WA0018.jpg?updatedAt=1783973469337&tr=w-400,h-400,fo-auto" alt="Green House logo">
+  <div class="landing-eyebrow">Sesto San Giovanni · Milano</div>
+  <div class="landing-title">Green <em>House</em></div>
+  <div class="landing-sub" id="landing-sub">Seleziona la lingua della guida</div>
+
+  <div class="apt-card">
+    <div class="lang-row">
+      <button class="lang-btn" onclick="openGuide('it')">
+        <span class="lang-flag">🇮🇹</span>
+        <span><span class="lang-name">Italiano</span><span class="lang-sub">Guida Ospiti</span></span>
+        <span class="lang-arrow">›</span>
+      </button>
+      <button class="lang-btn" onclick="openGuide('en')">
+        <span class="lang-flag">🇬🇧</span>
+        <span><span class="lang-name">English</span><span class="lang-sub">Guest Guide</span></span>
+        <span class="lang-arrow">›</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ GUIDE ══ -->
+<div id="guide" class="screen">
+
+  <!-- HOME -->
+  <div id="tab-home" class="tab-content active">
+    <div class="home-hero">
+      <button class="hero-back" onclick="backToLanding()">←</button>
+      <img class="hero-logo" src="https://ik.imagekit.io/2gkrpnbbol/Green%20house/IMG-20260704-WA0018.jpg?updatedAt=1783973469337&tr=w-120,h-120,fo-auto" alt="logo">
+      <div class="hero-badge">✦ SESTO SAN GIOVANNI · MI</div>
+      <div class="hero-title">Green <em>House</em></div>
+      <div class="hero-addr">Viale Italia 227 — 20099 Sesto San Giovanni</div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="stat-ico">🗝️</div><span class="stat-lbl" id="s-checkin-lbl">Check-in</span><div class="stat-val">16:00</div></div>
+        <div class="hero-stat"><div class="stat-ico">🚪</div><span class="stat-lbl" id="s-checkout-lbl">Check-out</span><div class="stat-val">10:00</div></div>
+        <div class="hero-stat"><div class="stat-ico">📶</div><span class="stat-lbl">WiFi</span><div class="stat-val">ILIADBOX</div></div>
+        <div class="hero-stat" style="cursor:pointer" onclick="openMaps()"><div class="stat-ico">🧭</div><span class="stat-lbl" id="s-maps-lbl">Naviga</span><div class="stat-val">Maps</div></div>
+      </div>
+    </div>
+
+    <div class="welcome-wrap-outer">
+    <div class="welcome-card">
+      <div class="wc-title" id="wc-title">Benvenuti! 👋</div>
+      <div class="wc-text" id="wc-text"></div>
+      <div class="wc-author">★ &nbsp;Mariangela</div>
+    </div>
+    </div>
+
+    <div class="explore-section">
+      <div class="section-title" id="exp-title">Esplora la guida</div>
+      <div class="section-sub" id="exp-sub">Tutto quello che ti serve in un tap</div>
+      <div class="exp-list">
+        <div class="exp-item" onclick="switchTab('soggiorno')">
+          <div class="exp-ico">🛋️</div>
+          <div class="exp-text"><span class="exp-label" id="nav-soggiorno">Il tuo soggiorno</span><span class="exp-sublabel" id="nav-soggiorno-sub">Check-in, WiFi, regole e spazi</span></div>
+          <span class="exp-arrow">›</span>
+        </div>
+        <div class="exp-item" onclick="switchTab('luoghi')">
+          <div class="exp-ico">🗺️</div>
+          <div class="exp-text"><span class="exp-label" id="nav-luoghi">Luoghi da vedere</span><span class="exp-sublabel" id="nav-luoghi-sub">Duomo, Parco di Monza, Lago di Como</span></div>
+          <span class="exp-arrow">›</span>
+        </div>
+        <div class="exp-item" onclick="switchTab('mangiare')">
+          <div class="exp-ico">🍽️</div>
+          <div class="exp-text"><span class="exp-label" id="nav-mangiare">Dove mangiare</span><span class="exp-sublabel" id="nav-mangiare-sub">Ristoranti e bar consigliati</span></div>
+          <span class="exp-arrow">›</span>
+        </div>
+        <div class="exp-item" onclick="switchTab('muoversi')">
+          <div class="exp-ico">🚇</div>
+          <div class="exp-text"><span class="exp-label" id="nav-muoversi">Come muoversi</span><span class="exp-sublabel" id="nav-muoversi-sub">Trasporti, emergenze e check-out</span></div>
+          <span class="exp-arrow">›</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:4px 14px 40px;background:#EFF1EC">
+      <div class="contact-bar">
+        <div class="cb-text"><div class="cb-lbl" id="cb-lbl">Contatta il tuo host</div><div class="cb-name">Mariangela</div></div>
+        <a href="tel:+393935131011" class="cb-btn">📞 <span id="cb-btn-txt">Chiama</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOGGIORNO -->
+  <div id="tab-soggiorno" class="tab-content">
+    <div class="page-header">
+      <div class="ph-eyebrow" id="ph-sog-eye">Il tuo</div>
+      <div class="ph-title" id="ph-sog-title">Soggiorno</div>
+    </div>
+    <div class="tab-body">
+
+      <div class="t-card">
+        <div class="t-card-label" id="lbl-times">Check-in &amp; Check-out</div>
+        <div class="info-row"><span class="ir-label" id="lbl-ci">Check-in</span><span class="ir-value" id="v-ci">dalle 16:00</span></div>
+        <div class="info-row"><span class="ir-label" id="lbl-co">Check-out</span><span class="ir-value" id="v-co">entro le 10:00</span></div>
+        <div class="info-row"><span class="ir-label" id="lbl-guests">Ospiti massimi</span><span class="ir-value" id="v-guests">6 persone</span></div>
+        <div class="info-row"><span class="ir-label" id="lbl-addr">Indirizzo</span><span class="ir-value">Viale Italia 227</span></div>
+      </div>
+
+      <div class="t-card">
+        <div class="t-card-label" id="lbl-reach">Come raggiungerci</div>
+        <p id="txt-reach"></p>
+        <a href="https://maps.app.goo.gl/m3ge2D8NfNJzfKjSA?g_st=aw" target="_blank" class="maps-big-btn">🧭 <span id="maps-reach-txt">Apri su Google Maps</span></a>
+      </div>
+
+      <div class="t-card">
+        <div class="t-card-label" id="lbl-access">Come accedere</div>
+        <p id="txt-access-1"></p>
+        <button class="reveal-btn" onclick="toggleReveal('reveal-keys',this)"><span class="rb-plus">+</span> <span id="reveal-keys-lbl">Vedi il mazzo di chiavi</span></button>
+        <div class="reveal-imgs" id="reveal-keys">
+          <img src="https://ik.imagekit.io/2gkrpnbbol/Green%20house/IMG-20260519-WA0042.jpg?updatedAt=1783973469228&tr=w-500" alt="Mazzo di chiavi">
+        </div>
+        <p id="txt-access-2" style="margin-top:10px"></p>
+        <button class="reveal-btn" onclick="toggleReveal('reveal-code',this)"><span class="rb-plus">+</span> <span id="reveal-code-lbl">Vedi dove inserire il codice</span></button>
+        <div class="reveal-imgs two" id="reveal-code">
+          <img src="https://ik.imagekit.io/2gkrpnbbol/Green%20house/IMG-20260704-WA0023.jpg?updatedAt=1783973469326&tr=w-400" alt="Tastiera codice 1">
+          <img src="https://ik.imagekit.io/2gkrpnbbol/Green%20house/IMG-20260704-WA0024.jpg?updatedAt=1783973469360&tr=w-400" alt="Tastiera codice 2">
+        </div>
+        <button class="reveal-btn" onclick="toggleReveal('reveal-route',this)"><span class="rb-plus">+</span> <span id="reveal-route-lbl">Video: percorso per raggiungere la stanza</span></button>
+        <div class="reveal-imgs" id="reveal-route">
+          <video controls playsinline preload="metadata" src="https://ik.imagekit.io/2gkrpnbbol/Green%20house/VID-20260519-WA0040.mp4?updatedAt=1783974066392"></video>
+        </div>
+      </div>
+
+      <div class="t-card">
+        <div class="t-card-label" id="lbl-parking">Parcheggio</div>
+        <p id="txt-parking"></p>
+      </div>
+
+      <div class="wifi-card">
+        <div class="wifi-ico">📡</div>
+        <div class="wifi-net">WiFi</div>
+        <div class="wifi-name">ILIADBOX-671987</div>
+        <div style="margin-bottom:12px"><div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:3px" id="lbl-pwd">Password</div><div style="font-family:'Playfair Display',serif;font-size:17px;color:white;letter-spacing:.5px;word-break:break-all">9n5fmqbmwwqs3rxnqkcb9s</div></div>
+      </div>
+
+      <div class="t-card">
+        <div class="t-card-label" id="lbl-rules">Regole della Casa</div>
+        <div class="rule-item"><div class="rule-n">1</div><div><div class="rule-title" id="r1t">Silenzio Notturno</div><div class="rule-desc" id="r1d"></div></div></div>
+        <div class="rule-item"><div class="rule-n">2</div><div><div class="rule-title" id="r2t">Niente Fumo</div><div class="rule-desc" id="r2d"></div></div></div>
+        <div class="rule-item"><div class="rule-n">3</div><div><div class="rule-title" id="r3t">Animali Domestici</div><div class="rule-desc" id="r3d"></div></div></div>
+        <div class="rule-item"><div class="rule-n">4</div><div><div class="rule-title" id="r4t">Visitatori Esterni</div><div class="rule-desc" id="r4d"></div></div></div>
+        <div class="rule-item"><div class="rule-n">5</div><div><div class="rule-title" id="r5t">Tassa di Soggiorno</div><div class="rule-desc" id="r5d"></div></div></div>
+        <div class="rule-item"><div class="rule-n">6</div><div><div class="rule-title" id="r6t">Letti &amp; Biancheria</div><div class="rule-desc" id="r6d"></div></div></div>
+        <div class="rule-item"><div class="rule-n">7</div><div><div class="rule-title" id="r7t">Rifiuti Condominiali</div><div class="rule-desc" id="r7d"></div></div></div>
+        <div class="rule-item">
+          <div class="rule-n">8</div>
+          <div>
+            <div class="rule-title" id="r8t">Caldaia — Non Toccare</div>
+            <div class="rule-desc" id="r8d"></div>
+            <button class="reveal-btn" onclick="toggleReveal('reveal-boiler',this)"><span class="rb-plus">+</span> <span id="reveal-boiler-lbl">Vedi le foto</span></button>
+            <div class="reveal-imgs two" id="reveal-boiler">
+              <img src="https://ik.imagekit.io/2gkrpnbbol/Green%20house/IMG-20260704-WA0025.jpg?updatedAt=1783973469342&tr=w-400" alt="Tasto caldaia">
+              <img src="https://ik.imagekit.io/2gkrpnbbol/Green%20house/IMG-20260704-WA0026.jpg?updatedAt=1783973469329&tr=w-400" alt="Display temperatura acqua">
+            </div>
+          </div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-n">9</div>
+          <div>
+            <div class="rule-title" id="r9t">Aria Condizionata</div>
+            <div class="rule-desc" id="r9d"></div>
+            <button class="reveal-btn" onclick="toggleReveal('reveal-ac',this)"><span class="rb-plus">+</span> <span id="reveal-ac-lbl">Vedi la foto</span></button>
+            <div class="reveal-imgs" id="reveal-ac">
+              <img src="https://ik.imagekit.io/2gkrpnbbol/Green%20house/IMG-20260704-WA0021.jpg?updatedAt=1783973469515&tr=w-500" alt="Contenitore acqua esterno">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-card">
+        <div class="t-card-label" id="lbl-waste">Raccolta Differenziata ♻️</div>
+        <p id="txt-waste"></p>
+        <button class="reveal-btn" onclick="toggleReveal('reveal-bins',this)"><span class="rb-plus">+</span> <span id="reveal-bins-lbl">Foto dei cassonetti in casa</span></button>
+        <div class="reveal-imgs two" id="reveal-bins">
+          <img src="https://ik.imagekit.io/2gkrpnbbol/Green%20house/IMG-20260519-WA0044.jpg?updatedAt=1783973469326&tr=w-400" alt="Cassonetti raccolta differenziata 1">
+          <img src="https://ik.imagekit.io/2gkrpnbbol/Green%20house/IMG-20260519-WA0043.jpg?updatedAt=1783973469319&tr=w-400" alt="Cassonetti raccolta differenziata 2">
+        </div>
+        <p id="txt-waste2" style="margin-top:10px"></p>
+        <button class="reveal-btn" onclick="toggleReveal('reveal-vid1',this)"><span class="rb-plus">+</span> <span id="reveal-vid1-lbl">Video 1 — percorso cortile posteriore</span></button>
+        <div class="reveal-imgs" id="reveal-vid1">
+          <video controls playsinline preload="metadata" src="https://ik.imagekit.io/2gkrpnbbol/Green%20house/VID-20260519-WA0038.mp4?updatedAt=1783974089373"></video>
+        </div>
+        <button class="reveal-btn" onclick="toggleReveal('reveal-vid2',this)"><span class="rb-plus">+</span> <span id="reveal-vid2-lbl">Video 2 — posizione contenitori</span></button>
+        <div class="reveal-imgs" id="reveal-vid2">
+          <video controls playsinline preload="metadata" src="https://ik.imagekit.io/2gkrpnbbol/Green%20house/VID-20260519-WA0039.mp4?updatedAt=1783974089387"></video>
+        </div>
+      </div>
+
+      <div class="space-card">
+        <div class="sc-header"><span class="sc-ico">🛌</span><div class="sc-name" id="sp1-name">Camere da Letto</div></div>
+        <p class="sc-desc" id="sp1-desc"></p>
+        <div class="tags"><span class="tag" id="tag-ac">Aria condizionata</span><span class="tag" id="tag-heat">Riscaldamento</span><span class="tag" id="tag-tv">Smart TV</span></div>
+      </div>
+
+      <div class="space-card">
+        <div class="sc-header"><span class="sc-ico">🍳</span><div class="sc-name" id="sp2-name">Cucina</div></div>
+        <p class="sc-desc" id="sp2-desc"></p>
+        <div class="tags"><span class="tag" id="tag-dw">Lavastoviglie</span><span class="tag" id="tag-oven">Forno</span><span class="tag" id="tag-micro">Microonde</span><span class="tag" id="tag-coffee">Macchinetta caffè</span></div>
+      </div>
+
+      <div class="space-card">
+        <div class="sc-header"><span class="sc-ico">🚿</span><div class="sc-name" id="sp3-name">Bagno</div></div>
+        <p class="sc-desc" id="sp3-desc"></p>
+        <div class="tags"><span class="tag" id="tag-shower">Doccia</span><span class="tag" id="tag-hairdryer">Asciugacapelli</span><span class="tag" id="tag-iron">Ferro da stiro</span><span class="tag" id="tag-wash">Lavatrice</span></div>
+      </div>
+
+      <div class="space-card">
+        <div class="sc-header"><span class="sc-ico">🌿</span><div class="sc-name" id="sp4-name">Balcone</div></div>
+        <p class="sc-desc" id="sp4-desc"></p>
+        <div class="tags"><span class="tag" id="tag-balc">Balcone / Terrazzo</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LUOGHI -->
+  <div id="tab-luoghi" class="tab-content">
+    <div class="page-header">
+      <div class="ph-eyebrow" id="ph-luoghi-eye">Esplora Milano</div>
+      <div class="ph-title" id="ph-luoghi-title">Luoghi</div>
+    </div>
+    <div class="tab-body">
+      <div class="place-card"><div class="place-dot"></div><div>
+        <div class="place-name" id="pl1-name">⛪ Duomo &amp; Castello Sforzesco</div>
+        <p class="place-desc" id="pl1-desc"></p>
+        <div class="place-how" id="pl1-how"></div>
+        <a href="https://maps.app.goo.gl/wvH7m22yngQCcYRf8?g_st=ac" target="_blank" class="maps-btn">🧭 <span class="guide-me">Guide me here</span></a>
+      </div></div>
+
+      <div class="place-card"><div class="place-dot"></div><div>
+        <div class="place-name" id="pl2-name">🌳 Parco di Monza</div>
+        <p class="place-desc" id="pl2-desc"></p>
+        <div class="place-how" id="pl2-how"></div>
+        <a href="https://maps.google.com/?q=Parco+di+Monza" target="_blank" class="maps-btn">🧭 <span class="guide-me">Guide me here</span></a>
+      </div></div>
+
+      <div class="place-card"><div class="place-dot"></div><div>
+        <div class="place-name" id="pl3-name">🏞 Lago di Como</div>
+        <p class="place-desc" id="pl3-desc"></p>
+        <div class="place-how" id="pl3-how"></div>
+        <a href="https://maps.google.com/?q=Como" target="_blank" class="maps-btn">🧭 <span class="guide-me">Guide me here</span></a>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- MANGIARE -->
+  <div id="tab-mangiare" class="tab-content">
+    <div class="page-header">
+      <div class="ph-eyebrow" id="ph-man-eye">Consigli dell'host</div>
+      <div class="ph-title" id="ph-man-title">Mangiare</div>
+    </div>
+    <div class="tab-body">
+      <div class="resto-card">
+        <div class="resto-top" style="background:linear-gradient(135deg,#1a3020,#0a1a10)">🍝<span class="resto-type-badge" id="rt1badge">Carne &amp; Pesce</span></div>
+        <div class="resto-body">
+          <div class="resto-name">Ristorante San Nicolao</div>
+          <div class="resto-type">Via Giuseppe Verdi, 75</div>
+          <p class="resto-desc" id="rd1"></p>
+          <div class="resto-footer"><div class="tags"><span class="tag">€€</span></div><a href="https://maps.google.com/?q=Ristorante+San+Nicolao+via+Giuseppe+Verdi+75" target="_blank" class="guide-btn"><span class="guide-me">Guide me here</span> →</a></div>
+        </div>
+      </div>
+      <div class="resto-card">
+        <div class="resto-top" style="background:linear-gradient(135deg,#2a1a10,#150d06)">🍷<span class="resto-type-badge" id="rt2badge">Historic villa</span></div>
+        <div class="resto-body">
+          <div class="resto-name">Caffè degli Artisti</div>
+          <div class="resto-type">Via Cesare da Sesto, 113</div>
+          <p class="resto-desc" id="rd2"></p>
+          <div class="resto-footer"><div class="tags"><span class="tag">€€</span></div><a href="https://maps.google.com/?q=Caffè+degli+Artisti+via+Cesare+da+Sesto+113" target="_blank" class="guide-btn"><span class="guide-me">Guide me here</span> →</a></div>
+        </div>
+      </div>
+      <div class="resto-card">
+        <div class="resto-top" style="background:linear-gradient(135deg,#2a2010,#151008)">☕<span class="resto-type-badge" id="rt3badge">Bar · Breakfast</span></div>
+        <div class="resto-body">
+          <div class="resto-name">Bar Luca Toni</div>
+          <div class="resto-type">Via Ravasi, 108</div>
+          <p class="resto-desc" id="rd3"></p>
+          <div class="resto-footer"><div class="tags"><span class="tag">€</span><span class="tag" id="rtag3">Colazione</span></div><a href="https://maps.google.com/?q=Bar+Luca+Toni+via+Ravasi+108" target="_blank" class="guide-btn"><span class="guide-me">Guide me here</span> →</a></div>
+        </div>
+      </div>
+      <div class="t-card">
+        <div class="t-card-label" id="lbl-super">🛒 Supermercato</div>
+        <p id="txt-super">Carrefour Express — <strong>Via A. Stoppani, 11</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MUOVERSI -->
+  <div id="tab-muoversi" class="tab-content">
+    <div class="page-header">
+      <div class="ph-eyebrow" id="ph-mov-eye">Trasporti &amp; Emergenze</div>
+      <div class="ph-title" id="ph-mov-title">Muoversi</div>
+    </div>
+    <div class="tab-body">
+      <div class="move-card"><div class="move-ico">🚇</div><div><div class="move-title" id="mv1t">Metro</div><div class="move-desc" id="mv1d"></div></div></div>
+      <div class="move-card"><div class="move-ico">✈️</div><div><div class="move-title" id="mv2t">Aeroporti</div><div class="move-desc" id="mv2d"></div></div></div>
+
+      <div class="t-card-label" style="font-size:9px;letter-spacing:2.3px;text-transform:uppercase;color:var(--teal-dim);margin:16px 0 10px;font-weight:500;display:block" id="lbl-sos">🆘 Emergenze</div>
+
+      <div class="sos-card"><div class="sos-ico">🏥</div><div><div class="sos-name" id="sos1n">Pronto Soccorso</div><div class="sos-desc" id="sos1d">Ospedale di Sesto San Giovanni — Viale Giacomo Matteotti, 83</div></div><a href="tel:118" class="call-btn">📞 118</a></div>
+      <div class="sos-card"><div class="sos-ico">💊</div><div><div class="sos-name" id="sos2n">Farmacia più vicina</div><div class="sos-desc">Via Padre Ravasi, 40</div></div></div>
+      <div class="sos-card"><div class="sos-ico">👮</div><div><div class="sos-name" id="sos3n">Carabinieri</div><div class="sos-desc" id="sos3d">Forze dell'ordine — emergenze</div></div><a href="tel:112" class="call-btn">📞 112</a></div>
+      <div class="sos-card"><div class="sos-ico">🔥</div><div><div class="sos-name" id="sos4n">Vigili del Fuoco</div><div class="sos-desc" id="sos4d">Incendi, allagamenti, emergenze strutturali</div></div><a href="tel:115" class="call-btn">📞 115</a></div>
+
+      <div class="t-card" style="margin-top:12px">
+        <div class="t-card-label" id="lbl-tech">Info Tecniche</div>
+        <p id="txt-tech"></p>
+      </div>
+
+      <div class="contact-bar" style="margin-top:4px">
+        <div class="cb-text"><div class="cb-lbl" id="cb2-lbl">Secondo contatto</div><div class="cb-name">Massimo</div></div>
+        <a href="tel:+393662891846" class="cb-btn">📞 <span id="cb2-btn">Chiama</span></a>
+      </div>
+      <div class="contact-bar">
+        <div class="cb-text"><div class="cb-lbl" id="cb3-lbl">Il tuo host</div><div class="cb-name">Mariangela</div></div>
+        <a href="tel:+393935131011" class="cb-btn">📞 <span id="cb3-btn">Chiama</span></a>
+      </div>
+
+      <div class="t-card" style="margin-top:4px">
+        <div class="t-card-label" id="lbl-checkout">👋 Check-out</div>
+        <div class="step-item"><div class="step-n">1</div><div><div class="step-title" id="st1t">Asciugamani</div><div class="step-desc" id="st1d"></div></div></div>
+        <div class="step-item"><div class="step-n">2</div><div><div class="step-title" id="st2t">Rifiuti</div><div class="step-desc" id="st2d"></div></div></div>
+        <div class="step-item"><div class="step-n">3</div><div><div class="step-title" id="st3t">Luci &amp; Finestre</div><div class="step-desc" id="st3d"></div></div></div>
+        <div class="step-item"><div class="step-n">4</div><div><div class="step-title" id="st4t">Chiavi &amp; Porta</div><div class="step-desc" id="st4d"></div></div></div>
+      </div>
+
+      <div class="t-card">
+        <div class="t-card-label" id="lbl-review">⭐ Recensione</div>
+        <p id="txt-review"></p>
+      </div>
+
+      <div class="t-card" style="background:var(--bg-card);border-color:rgba(76,154,106,.35);text-align:center;padding:22px;margin-top:4px">
+        <div style="font-size:26px;margin-bottom:9px">🌿🏡</div>
+        <div style="font-family:'Playfair Display',serif;font-size:17px;margin-bottom:7px" id="bye-title">Grazie per aver scelto Green House!</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.52);line-height:1.65" id="bye-text"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('home')"><span class="n-ico">🏠</span><span class="n-lbl" id="nav-lbl-home">Home</span></button>
+    <button class="nav-btn" onclick="switchTab('soggiorno')"><span class="n-ico">🛏️</span><span class="n-lbl" id="nav-lbl-sog">Soggiorno</span></button>
+    <button class="nav-btn" onclick="switchTab('luoghi')"><span class="n-ico">🗺️</span><span class="n-lbl" id="nav-lbl-luo">Luoghi</span></button>
+    <button class="nav-btn" onclick="switchTab('mangiare')"><span class="n-ico">🍽️</span><span class="n-lbl" id="nav-lbl-man">Mangiare</span></button>
+    <button class="nav-btn" onclick="switchTab('muoversi')"><span class="n-ico">🚀</span><span class="n-lbl" id="nav-lbl-mov">Muoversi</span></button>
+  </nav>
+</div>
+
+</div>
+<script>
+const MAPS_URL = "https://maps.app.goo.gl/m3ge2D8NfNJzfKjSA?g_st=aw";
+
+const T = {
+  it:{
+    'landing-sub':'Seleziona la lingua della guida',
+    'wc-title':'Benvenuti! 👋',
+    'wc-text':'Benvenuti in Green House!<br><br>Rilassatevi con tutta la famiglia in questo alloggio tranquillo, affacciato sul parco a Sesto San Giovanni. Si trova al terzo piano con ascensore in un elegante condominio, con servizio portineria. A 1 km dalla metro linea rossa "Sesto Marelli" o "Sesto Rondò" che vi porterà in Duomo in 20 minuti.<br><br>La zona è ben fornita di supermercati, farmacia e negozi di vario genere; ben collegata con la tangenziale e a soli 13 km dall\'Autodromo di Monza e dall\'aeroporto di Linate.',
+    'exp-title':'Esplora la guida','exp-sub':'Tutto quello che ti serve in un tap',
+    'nav-soggiorno':'Il tuo soggiorno','nav-soggiorno-sub':'Check-in, WiFi, regole e spazi',
+    'nav-luoghi':'Luoghi da vedere','nav-luoghi-sub':'Duomo, Parco di Monza, Lago di Como',
+    'nav-mangiare':'Dove mangiare','nav-mangiare-sub':'Ristoranti e bar consigliati',
+    'nav-muoversi':'Come muoversi','nav-muoversi-sub':'Trasporti, emergenze e check-out',
+    'cb-lbl':'Contatta il tuo host','cb-btn-txt':'Chiama',
+    's-checkin-lbl':'Check-in','s-checkout-lbl':'Check-out','s-maps-lbl':'Naviga',
+    'ph-sog-eye':'Il tuo','ph-sog-title':'Soggiorno',
+    'lbl-times':'Check-in &amp; Check-out','lbl-ci':'Check-in','lbl-co':'Check-out','lbl-guests':'Ospiti massimi','lbl-addr':'Indirizzo',
+    'v-ci':'dalle 16:00','v-co':'entro le 10:00','v-guests':'6 persone',
+    'lbl-reach':'Come raggiungerci','txt-reach':'Siamo a Sesto San Giovanni, a circa 1 km dalla fermata metro "Sesto Marelli" / "Sesto Rondò" (Linea Rossa M1). Apri Maps per le indicazioni dalla tua posizione.','maps-reach-txt':'Apri su Google Maps',
+    'lbl-access':'Come accedere',
+    'txt-access-1':'Il codice del cancello e del portone è <strong>054 + campanella</strong>, da utilizzare <strong>solo la prima volta</strong> per il check-in. All\'interno dell\'appartamento troverete due mazzi di chiavi da utilizzare durante il soggiorno.',
+    'reveal-keys-lbl':'Vedi il mazzo di chiavi',
+    'txt-access-2':'Per accedere all\'appartamento vi invierò invece un <strong>codice</strong> da inserire sulla tastiera della maniglia, da usare sia in entrata che in uscita.',
+    'reveal-code-lbl':'Vedi dove inserire il codice',
+    'lbl-parking':'Parcheggio','txt-parking':'Il parcheggio è <strong>libero su strada</strong>, sotto casa. Vi consigliamo di controllare sempre i cartelli: in Viale Italia è vietata la sosta per pulizia strade, e il venerdì sera sul lato di Via Ravasi (per il mercato rionale del sabato mattina). Non lasciate l\'auto nelle zone vietate: i vigili la rimuovono.',
+    'lbl-pwd':'Password',
+    'lbl-rules':'Regole della Casa',
+    'r1t':'Silenzio Notturno','r1d':'Dalle 00:00 alle 7:00 si prega di mantenere un livello di rumore ridotto.',
+    'r2t':'Fumo','r2d':'Consentito solo sul balcone/terrazzo.',
+    'r3t':'Animali Domestici','r3d':'Non ammessi.',
+    'r4t':'Visitatori Esterni','r4d':'Sì, ma non possono pernottare.',
+    'r5t':'Tassa di Soggiorno','r5d':'Il Comune richiede il pagamento di una tassa di soggiorno di <strong>2€ a notte per ospite maggiorenne</strong>, fino a un massimo di 5 notti.',
+    'r6t':'Letti &amp; Biancheria','r6d':'Per prenotazioni di 4 persone i letti previsti sono 2 matrimoniali oppure 1 matrimoniale + 2 singoli. Per richieste diverse con più posti letto è previsto un <strong>supplemento di 10€</strong> per la biancheria.',
+    'r7t':'Rifiuti Condominiali','r7d':'È severamente vietato gettare rifiuti ingombranti nei vani immondizia condominiali o dal balcone (anche mozziconi): l\'area è videosorvegliata e i trasgressori saranno sanzionati.',
+    'lbl-waste':'Raccolta Differenziata ♻️',
+    'txt-waste':'Nell\'appartamento troverete le indicazioni per differenziare i rifiuti.',
+    'reveal-bins-lbl':'Foto dei cassonetti in casa',
+    'txt-waste2':'Qui sotto trovate i video con il percorso per raggiungere il cortile posteriore esterno dove si trovano i vari contenitori.',
+    'reveal-vid1-lbl':'Video 1 — percorso cortile posteriore',
+    'reveal-vid2-lbl':'Video 2 — posizione contenitori',
+    'reveal-route-lbl':'Video: percorso per raggiungere la stanza',
+    'r8t':'Caldaia — Non Toccare','r8d':'Non toccare il tasto della caldaia (vedi foto) né il display che si accende con la temperatura dell\'acqua quando aprite l\'acqua calda: sono già impostati correttamente.',
+    'reveal-boiler-lbl':'Vedi le foto',
+    'r9t':'Aria Condizionata','r9d':'Se utilizzate l\'aria condizionata, vi preghiamo gentilmente di controllare i contenitori dell\'acqua all\'esterno, che devono essere svuotati per evitare allagamenti. Grazie mille!',
+    'reveal-ac-lbl':'Vedi la foto',
+    'ph1':'📷 Foto camera da letto principale — da inserire','ph2':'📷 Foto cucina — da inserire','ph3':'📷 Foto bagno — da inserire','ph4':'📷 Foto balcone/vista — da inserire',
+    'sp1-name':'Camere da Letto','sp1-desc':'2 camere da letto: una con <strong>letto king size</strong>, una cameretta con struttura a <strong>castello con letti singoli</strong>. In salotto è presente inoltre un comodo <strong>divano letto a due piazze</strong>.',
+    'sp2-name':'Cucina','sp2-desc':'Fornita di tutto il necessario (stoviglie, pentole, ecc). Troverete a disposizione <strong>olio, sale, tè, caffè in polvere per moka, zucchero</strong> e una bottiglia d\'acqua in frigorifero per il vostro arrivo.',
+    'sp3-name':'Bagno','sp3-desc':'Dotato di doccia.',
+    'sp4-name':'Balcone','sp4-desc':'Un tavolino con due sedie dove rilassarvi, con vista che affaccia direttamente sul giardino condominiale.',
+    'tag-ac':'Aria condizionata','tag-heat':'Riscaldamento','tag-tv':'Smart TV','tag-safe':'Cassaforte','tag-dw':'Lavastoviglie','tag-oven':'Forno','tag-micro':'Microonde','tag-coffee':'Macchinetta caffè','tag-shower':'Doccia','tag-hairdryer':'Asciugacapelli','tag-iron':'Ferro da stiro','tag-wash':'Lavatrice','tag-balc':'Balcone / Terrazzo',
+    'ph-luoghi-eye':'Esplora Milano','ph-luoghi-title':'Luoghi',
+    'pl1-name':'⛪ Duomo &amp; Castello Sforzesco','pl1-desc':'Il cuore di Milano: la Cattedrale simbolo della città e il maestoso castello rinascimentale, a circa 10-11 km da casa.','pl1-how':'🚶 Cammina fino alla fermata metro <strong>Sesto Rondò</strong> (Linea Rossa M1) → scendi direttamente a <strong>Duomo</strong>. Tragitto ~35-40 minuti.<br>🚗 In auto ~20-30 minuti (attenzione: il Duomo è in zona ZTL Area C).',
+    'pl2-name':'🌳 Parco di Monza','pl2-desc':'Uno dei parchi cintati più grandi d\'Europa, a circa 10 km da casa. Perfetto per una passeggiata o un giro in bici.','pl2-how':'🚗 In auto ~15-20 minuti.<br>🚆 In treno (da Sesto San Giovanni a Monza FS) + autobus ~30-40 minuti.',
+    'pl3-name':'🏞 Lago di Como','pl3-desc':'Una gita fuori porta imperdibile, a circa 41 km da casa.','pl3-how':'🚗 In auto ~40 minuti via autostrada A9 (dipende dal traffico).<br>🚆 In treno con Trenord da Sesto San Giovanni a Como S. Giovanni.',
+    'ph-man-eye':'Consigli dell\'host','ph-man-title':'Mangiare',
+    'rt1badge':'Carne &amp; Pesce','rd1':'Propone un menù a base di <strong>carne e pesce</strong>, oltre a un menù fisso a pranzo.',
+    'rt2badge':'Villa storica','rd2':'Classici piatti di <strong>pasta, risotto e secondi di carne</strong>, serviti in una villa elegante del XIX secolo o su tavoli in giardino.',
+    'rt3badge':'Bar · Colazione','rd3':'Accanto all\'ingresso del cancello posteriore del condominio. Consigliato per <strong>colazioni e aperitivi</strong>.','rtag3':'Colazione',
+    'lbl-super':'🛒 Supermercato','txt-super':'Carrefour Express — <strong>Via A. Stoppani, 11</strong>',
+    'ph-mov-eye':'Trasporti &amp; Emergenze','ph-mov-title':'Muoversi',
+    'mv1t':'Metro','mv1d':'Fermate più vicine: <strong>Sesto Marelli</strong> o <strong>Sesto Rondò</strong> (Linea Rossa M1), a circa 1 km da casa — 20 minuti dal Duomo.',
+    'mv2t':'Aeroporti','mv2d':'Ben collegati alla tangenziale. Aeroporto di <strong>Linate</strong> a soli 13 km da casa. Vicino anche l\'<strong>Autodromo di Monza</strong> (13 km).',
+    'lbl-sos':'🆘 Emergenze','sos1n':'Pronto Soccorso','sos2n':'Farmacia più vicina','sos3n':'Carabinieri','sos3d':'Forze dell\'ordine — emergenze','sos4n':'Vigili del Fuoco','sos4d':'Incendi, allagamenti, emergenze strutturali',
+    'lbl-tech':'Info Tecniche','txt-tech':'<strong>Quadro elettrico:</strong> all\'ingresso, sulla destra, nell\'armadio a muro, posto all\'interno.<br><br><strong>Valvola del gas:</strong> sotto il lavandino in cucina.<br><br><strong>Valvola dell\'acqua:</strong> in bagno, accanto al bidet.',
+    'cb2-lbl':'Secondo contatto','cb2-btn':'Chiama','cb3-lbl':'Il tuo host','cb3-btn':'Chiama',
+    'lbl-checkout':'👋 Check-out',
+    'st1t':'Asciugamani','st1d':'Radunate gli asciugamani sporchi nella doccia.',
+    'st2t':'Rifiuti','st2d':'Buttate la spazzatura seguendo le indicazioni per la differenziata.',
+    'st3t':'Luci &amp; Finestre','st3d':'Spegnete luci e aria condizionata, chiudete le finestre.',
+    'st4t':'Chiavi &amp; Porta','st4d':'Lasciate le chiavi e chiudete la porta di ingresso con il codice entro le <strong>10:00</strong>.',
+    'lbl-review':'⭐ Recensione','txt-review':'Se il soggiorno è stato di vostro gradimento, vi chiederei gentilmente di lasciare una recensione positiva su <strong>Airbnb</strong> — è la piattaforma su cui preferiamo ricevere i vostri feedback. Grazie! 🙏',
+    'bye-title':'Grazie per aver scelto Green House!','bye-text':'Spero che il vostro soggiorno sia stato piacevole 😊 Mi auguro di potervi ospitare ancora.<br><br>— Mariangela ❤️',
+    'nav-lbl-home':'Home','nav-lbl-sog':'Soggiorno','nav-lbl-luo':'Luoghi','nav-lbl-man':'Mangiare','nav-lbl-mov':'Muoversi'
+  },
+  en:{
+    'landing-sub':'Select your guide language',
+    'wc-title':'Welcome! 👋',
+    'wc-text':'Welcome to Green House!<br><br>Relax with your whole family in this quiet apartment overlooking the park in Sesto San Giovanni. It\'s on the third floor with a lift, in an elegant building with a concierge service. Just 1 km from the red metro line "Sesto Marelli" or "Sesto Rondò", which will take you to the Duomo in 20 minutes.<br><br>The area is well served by supermarkets, a pharmacy and shops of all kinds; well connected to the ring road and just 13 km from Monza racetrack and Linate airport.',
+    'exp-title':'Explore the guide','exp-sub':'Everything you need in one tap',
+    'nav-soggiorno':'Your stay','nav-soggiorno-sub':'Check-in, WiFi, rules and spaces',
+    'nav-luoghi':'Places to visit','nav-luoghi-sub':'Duomo, Monza Park, Lake Como',
+    'nav-mangiare':'Where to eat','nav-mangiare-sub':'Recommended restaurants and bars',
+    'nav-muoversi':'Getting around','nav-muoversi-sub':'Transport, emergencies and check-out',
+    'cb-lbl':'Contact your host','cb-btn-txt':'Call',
+    's-checkin-lbl':'Check-in','s-checkout-lbl':'Check-out','s-maps-lbl':'Navigate',
+    'ph-sog-eye':'Your','ph-sog-title':'Stay',
+    'lbl-times':'Check-in &amp; Check-out','lbl-ci':'Check-in','lbl-co':'Check-out','lbl-guests':'Max guests','lbl-addr':'Address',
+    'v-ci':'from 4:00 PM','v-co':'by 10:00 AM','v-guests':'6 guests',
+    'lbl-reach':'How to reach us','txt-reach':'We are in Sesto San Giovanni, about 1 km from the "Sesto Marelli" / "Sesto Rondò" metro stop (Red Line M1). Open Maps for directions from your location.','maps-reach-txt':'Open on Google Maps',
+    'lbl-access':'How to access',
+    'txt-access-1':'The gate and main door code is <strong>054 + buzzer</strong>, to be used <strong>only the first time</strong> for check-in. Inside the apartment you\'ll find two sets of keys to use during your stay.',
+    'reveal-keys-lbl':'See the set of keys',
+    'txt-access-2':'To access the apartment itself, we\'ll send you a <strong>code</strong> to enter on the door handle keypad, used both entering and leaving.',
+    'reveal-code-lbl':'See where to enter the code',
+    'lbl-parking':'Parking','txt-parking':'Parking is <strong>free on the street</strong>, right outside. Please always check the signs: parking is forbidden on Viale Italia for street cleaning, and on Friday evenings on the Via Ravasi side (for Saturday morning\'s local market). Don\'t leave your car in restricted zones — traffic wardens will tow it.',
+    'lbl-pwd':'Password',
+    'lbl-rules':'House Rules',
+    'r1t':'Quiet Hours','r1d':'From midnight to 7:00 AM please keep noise levels low.',
+    'r2t':'Smoking','r2d':'Allowed only on the balcony/terrace.',
+    'r3t':'Pets','r3d':'Not allowed.',
+    'r4t':'External Guests','r4d':'Yes, but they cannot stay overnight.',
+    'r5t':'Tourist Tax','r5d':'The municipality requires a tourist tax of <strong>€2 per night per adult guest</strong>, up to a maximum of 5 nights.',
+    'r6t':'Beds &amp; Linen','r6d':'For bookings of 4 guests, beds are either 2 double beds or 1 double + 2 single beds. For different requests involving more beds, a <strong>€10 linen supplement</strong> applies.',
+    'r7t':'Building Waste Rules','r7d':'It is strictly forbidden to dispose of bulky waste in the building\'s bin rooms or throw anything from the balcony (including cigarette butts): the area is under video surveillance and offenders will be sanctioned.',
+    'lbl-waste':'Waste Sorting ♻️',
+    'txt-waste':'Inside the apartment you\'ll find instructions for sorting waste.',
+    'reveal-bins-lbl':'Photos of the bins inside',
+    'txt-waste2':'Below are videos showing the route to the back courtyard where the bins are located.',
+    'reveal-vid1-lbl':'Video 1 — route to the back courtyard',
+    'reveal-vid2-lbl':'Video 2 — bin locations',
+    'reveal-route-lbl':'Video: route to reach the apartment',
+    'r8t':'Boiler — Do Not Touch','r8d':'Please don\'t touch the boiler button (see photo) or the display that lights up showing water temperature when you turn on the hot water: they\'re already set correctly.',
+    'reveal-boiler-lbl':'See the photos',
+    'r9t':'Air Conditioning','r9d':'If you use the air conditioning, please kindly check the outdoor water collection containers, which need to be emptied to avoid flooding. Thank you very much!',
+    'reveal-ac-lbl':'See the photo',
+    'ph1':'📷 Main bedroom photo — to be added','ph2':'📷 Kitchen photo — to be added','ph3':'📷 Bathroom photo — to be added','ph4':'📷 Balcony/view photo — to be added',
+    'sp1-name':'Bedrooms','sp1-desc':'2 bedrooms: one with a <strong>king-size bed</strong>, one small room with <strong>bunk beds</strong>. The living room also has a comfortable <strong>double sofa bed</strong>.',
+    'sp2-name':'Kitchen','sp2-desc':'Fully equipped (dishes, pots, etc). You\'ll find <strong>oil, salt, tea, moka coffee, sugar</strong> and a bottle of water in the fridge for your arrival.',
+    'sp3-name':'Bathroom','sp3-desc':'Equipped with a shower.',
+    'sp4-name':'Balcony','sp4-desc':'A small table with two chairs to relax, with a view directly over the shared condominium garden.',
+    'tag-ac':'Air conditioning','tag-heat':'Heating','tag-tv':'Smart TV','tag-safe':'Safe','tag-dw':'Dishwasher','tag-oven':'Oven','tag-micro':'Microwave','tag-coffee':'Coffee machine','tag-shower':'Shower','tag-hairdryer':'Hairdryer','tag-iron':'Iron','tag-wash':'Washing machine','tag-balc':'Balcony / Terrace',
+    'ph-luoghi-eye':'Explore Milan','ph-luoghi-title':'Places',
+    'pl1-name':'⛪ Duomo &amp; Sforza Castle','pl1-desc':'The heart of Milan: the Cathedral, symbol of the city, and the majestic Renaissance castle, about 10-11 km from home.','pl1-how':'🚶 Walk to <strong>Sesto Rondò</strong> metro stop (Red Line M1) → get off directly at <strong>Duomo</strong>. About 35-40 minutes.<br>🚗 By car ~20-30 minutes (note: the Duomo is in the ZTL Area C restricted zone).',
+    'pl2-name':'🌳 Monza Park','pl2-desc':'One of the largest walled parks in Europe, about 10 km from home. Perfect for a walk or a bike ride.','pl2-how':'🚗 By car ~15-20 minutes.<br>🚆 By train (from Sesto San Giovanni to Monza FS) + bus ~30-40 minutes.',
+    'pl3-name':'🏞 Lake Como','pl3-desc':'An unmissable day trip, about 41 km from home.','pl3-how':'🚗 By car ~40 minutes via the A9 motorway (depending on traffic).<br>🚆 By Trenord train from Sesto San Giovanni to Como S. Giovanni.',
+    'ph-man-eye':'Host recommendations','ph-man-title':'Where to eat',
+    'rt1badge':'Meat &amp; Fish','rd1':'A menu based on <strong>meat and fish</strong>, plus a fixed lunch menu.',
+    'rt2badge':'Historic villa','rd2':'Classic <strong>pasta, risotto and meat dishes</strong>, served in an elegant 19th-century villa or on tables in the garden.',
+    'rt3badge':'Bar · Breakfast','rd3':'Next to the building\'s back gate entrance. Recommended for <strong>breakfast and aperitivo</strong>.','rtag3':'Breakfast',
+    'lbl-super':'🛒 Supermarket','txt-super':'Carrefour Express — <strong>Via A. Stoppani, 11</strong>',
+    'ph-mov-eye':'Transport &amp; Emergencies','ph-mov-title':'Getting around',
+    'mv1t':'Metro','mv1d':'Nearest stops: <strong>Sesto Marelli</strong> or <strong>Sesto Rondò</strong> (Red Line M1), about 1 km from home — 20 minutes from the Duomo.',
+    'mv2t':'Airports','mv2d':'Well connected to the ring road. <strong>Linate</strong> airport is just 13 km away. <strong>Monza racetrack</strong> is also nearby (13 km).',
+    'lbl-sos':'🆘 Emergencies','sos1n':'Emergency Room','sos2n':'Nearest pharmacy','sos3n':'Carabinieri','sos3d':'Police — emergencies','sos4n':'Fire Brigade','sos4d':'Fire, flooding, structural emergencies',
+    'lbl-tech':'Technical Info','txt-tech':'<strong>Electrical panel:</strong> at the entrance, on the right, inside the wall cabinet.<br><br><strong>Gas valve:</strong> under the kitchen sink.<br><br><strong>Water valve:</strong> in the bathroom, next to the bidet.',
+    'cb2-lbl':'Second contact','cb2-btn':'Call','cb3-lbl':'Your host','cb3-btn':'Call',
+    'lbl-checkout':'👋 Check-out',
+    'st1t':'Towels','st1d':'Gather used towels in the shower.',
+    'st2t':'Waste','st2d':'Take out the rubbish following the sorting instructions.',
+    'st3t':'Lights &amp; Windows','st3d':'Turn off lights and air conditioning, close the windows.',
+    'st4t':'Keys &amp; Door','st4d':'Leave the keys and lock the front door with the code by <strong>10:00 AM</strong>.',
+    'lbl-review':'⭐ Review','txt-review':'If you enjoyed your stay, I\'d kindly ask you to leave a positive review on <strong>Airbnb</strong> — it\'s the platform where I most appreciate your feedback. Thank you! 🙏',
+    'bye-title':'Thank you for choosing Green House!','bye-text':'I hope you had a pleasant stay 😊 I would love to host you again.<br><br>— Mariangela ❤️',
+    'nav-lbl-home':'Home','nav-lbl-sog':'Stay','nav-lbl-luo':'Places','nav-lbl-man':'Eat','nav-lbl-mov':'Around'
+  }
+};
+
+function applyLang(lang){
+  const t=T[lang];
+  for(const id in t){
+    const el=document.getElementById(id);
+    if(el) el.innerHTML=t[id];
+  }
+  document.querySelectorAll('.guide-me').forEach(el=>{ el.textContent = lang==='en' ? 'Guide me here' : 'Vai qui'; });
+}
+
+function openGuide(lang){
+  applyLang(lang);
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('guide').classList.add('active');
+  switchTab('home');
+}
+function backToLanding(){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('landing').classList.add('active');
+}
+function switchTab(name){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  const tabs=['home','soggiorno','luoghi','mangiare','muoversi'];
+  const idx=tabs.indexOf(name);
+  if(idx>=0) document.querySelectorAll('.nav-btn')[idx].classList.add('active');
+  document.getElementById('tab-'+name).scrollTop=0;
+}
+function openMaps(){ window.open(MAPS_URL,'_blank'); }
+
+function toggleReveal(id,btn){
+  const el=document.getElementById(id);
+  el.classList.toggle('open');
+  btn.classList.toggle('open');
+}
+</script>
+</body>
+</html>
