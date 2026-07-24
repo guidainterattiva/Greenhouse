@@ -321,7 +321,7 @@ html,body{height:100%;font-family:'Jost',sans-serif;background:var(--bg);color:v
           <img src="https://ik.imagekit.io/2gkrpnbbol/Green%20house/IMG-20260704-WA0023.jpg?updatedAt=1783973469326&tr=w-400" alt="Tastiera codice 1">
           <img src="https://ik.imagekit.io/2gkrpnbbol/Green%20house/IMG-20260704-WA0024.jpg?updatedAt=1783973469360&tr=w-400" alt="Tastiera codice 2">
         </div>
-        <button class="reveal-btn" onclick="toggleReveal('reveal-route',this)"><span class="rb-plus">+</span> <span id="reveal-route-lbl">Video: percorso per raggiungere la stanza</span></button>
+        <button class="reveal-btn" onclick="toggleReveal('reveal-route',this)"><span class="rb-plus">+</span> <span id="reveal-route-lbl">Video: percorso per raggiungere l'appartamento</span></button>
         <div class="reveal-imgs" id="reveal-route">
           <video controls playsinline preload="metadata" src="https://ik.imagekit.io/2gkrpnbbol/Green%20house/VID-20260519-WA0040.mp4?updatedAt=1783974066392"></video>
         </div>
@@ -330,6 +330,10 @@ html,body{height:100%;font-family:'Jost',sans-serif;background:var(--bg);color:v
       <div class="t-card">
         <div class="t-card-label" id="lbl-parking">Parcheggio</div>
         <p id="txt-parking"></p>
+        <button class="reveal-btn" onclick="toggleReveal('reveal-parking',this)"><span class="rb-plus">+</span> <span id="reveal-parking-lbl">Vedi i cartelli sui marciapiedi</span></button>
+        <div class="reveal-imgs" id="reveal-parking">
+          <img src="https://ik.imagekit.io/2gkrpnbbol/Green%20house/IMG-20260723-WA0025.jpg?updatedAt=1784914591016&tr=w-500" alt="Cartelli divieto di sosta">
+        </div>
       </div>
 
       <div class="wifi-card">
@@ -377,9 +381,8 @@ html,body{height:100%;font-family:'Jost',sans-serif;background:var(--bg);color:v
         <div class="t-card-label" id="lbl-waste">Raccolta Differenziata ♻️</div>
         <p id="txt-waste"></p>
         <button class="reveal-btn" onclick="toggleReveal('reveal-bins',this)"><span class="rb-plus">+</span> <span id="reveal-bins-lbl">Foto dei cassonetti in casa</span></button>
-        <div class="reveal-imgs two" id="reveal-bins">
-          <img src="https://ik.imagekit.io/2gkrpnbbol/Green%20house/IMG-20260519-WA0044.jpg?updatedAt=1783973469326&tr=w-400" alt="Cassonetti raccolta differenziata 1">
-          <img src="https://ik.imagekit.io/2gkrpnbbol/Green%20house/IMG-20260519-WA0043.jpg?updatedAt=1783973469319&tr=w-400" alt="Cassonetti raccolta differenziata 2">
+        <div class="reveal-imgs" id="reveal-bins">
+          <img src="https://ik.imagekit.io/2gkrpnbbol/Green%20house/IMG-20260720-WA0009.jpg?updatedAt=1784914559928&tr=w-500" alt="Cassonetti raccolta differenziata">
         </div>
         <p id="txt-waste2" style="margin-top:10px"></p>
         <button class="reveal-btn" onclick="toggleReveal('reveal-vid1',this)"><span class="rb-plus">+</span> <span id="reveal-vid1-lbl">Video 1 — percorso cortile posteriore</span></button>
@@ -401,7 +404,7 @@ html,body{height:100%;font-family:'Jost',sans-serif;background:var(--bg);color:v
       <div class="space-card">
         <div class="sc-header"><span class="sc-ico">🍳</span><div class="sc-name" id="sp2-name">Cucina</div></div>
         <p class="sc-desc" id="sp2-desc"></p>
-        <div class="tags"><span class="tag" id="tag-dw">Lavastoviglie</span><span class="tag" id="tag-oven">Forno</span><span class="tag" id="tag-micro">Microonde</span><span class="tag" id="tag-coffee">Macchinetta caffè</span></div>
+        <div class="tags"><span class="tag" id="tag-dw">Lavastoviglie</span><span class="tag" id="tag-oven">Forno</span><span class="tag" id="tag-micro">Microonde</span><span class="tag" id="tag-coffee">Macchinetta caffè (Moka)</span></div>
       </div>
 
       <div class="space-card">
@@ -576,7 +579,8 @@ const T = {
     'reveal-keys-lbl':'Vedi il mazzo di chiavi',
     'txt-access-2':'Per accedere all\'appartamento vi invierò invece un <strong>codice</strong> da inserire sulla tastiera della maniglia, da usare sia in entrata che in uscita.',
     'reveal-code-lbl':'Vedi dove inserire il codice',
-    'lbl-parking':'Parcheggio','txt-parking':'Il parcheggio è <strong>libero su strada</strong>, sotto casa. Vi consigliamo di controllare sempre i cartelli: in Viale Italia è vietata la sosta per pulizia strade, e il venerdì sera sul lato di Via Ravasi (per il mercato rionale del sabato mattina). Non lasciate l\'auto nelle zone vietate: i vigili la rimuovono.',
+    'lbl-parking':'Parcheggio','txt-parking':'Il parcheggio è <strong>libero su strada</strong>, sotto casa. Vi consigliamo di controllare sempre i cartelli sui marciapiedi per la sosta vietata (in Viale Italia per pulizia strade il <strong>venerdì mattina, ore 8-11</strong>). Il <strong>venerdì sera</strong> sul lato di Via Ravasi (per il mercato rionale del sabato mattina). Non lasciate l\'auto nelle zone vietate: i vigili la rimuovono.',
+    'reveal-parking-lbl':'Vedi i cartelli sui marciapiedi',
     'lbl-pwd':'Password',
     'lbl-rules':'Regole della Casa',
     'r1t':'Silenzio Notturno','r1d':'Dalle 00:00 alle 7:00 si prega di mantenere un livello di rumore ridotto.',
@@ -592,7 +596,7 @@ const T = {
     'txt-waste2':'Qui sotto trovate i video con il percorso per raggiungere il cortile posteriore esterno dove si trovano i vari contenitori.',
     'reveal-vid1-lbl':'Video 1 — percorso cortile posteriore',
     'reveal-vid2-lbl':'Video 2 — posizione contenitori',
-    'reveal-route-lbl':'Video: percorso per raggiungere la stanza',
+    'reveal-route-lbl':'Video: percorso per raggiungere l\'appartamento',
     'r8t':'Caldaia — Non Toccare','r8d':'Non toccare il tasto della caldaia (vedi foto) né il display che si accende con la temperatura dell\'acqua quando aprite l\'acqua calda: sono già impostati correttamente.',
     'reveal-boiler-lbl':'Vedi le foto',
     'r9t':'Aria Condizionata','r9d':'Se utilizzate l\'aria condizionata, vi preghiamo gentilmente di controllare i contenitori dell\'acqua all\'esterno, che devono essere svuotati per evitare allagamenti. Grazie mille!',
@@ -600,9 +604,9 @@ const T = {
     'ph1':'📷 Foto camera da letto principale — da inserire','ph2':'📷 Foto cucina — da inserire','ph3':'📷 Foto bagno — da inserire','ph4':'📷 Foto balcone/vista — da inserire',
     'sp1-name':'Camere da Letto','sp1-desc':'2 camere da letto: una con <strong>letto king size</strong>, una cameretta con struttura a <strong>castello con letti singoli</strong>. In salotto è presente inoltre un comodo <strong>divano letto a due piazze</strong>.',
     'sp2-name':'Cucina','sp2-desc':'Fornita di tutto il necessario (stoviglie, pentole, ecc). Troverete a disposizione <strong>olio, sale, tè, caffè in polvere per moka, zucchero</strong> e una bottiglia d\'acqua in frigorifero per il vostro arrivo.',
-    'sp3-name':'Bagno','sp3-desc':'Dotato di doccia.',
+    'sp3-name':'Bagno','sp3-desc':'Dotato di doccia. Non sono previsti i kit (bagno schiuma e shampoo).',
     'sp4-name':'Balcone','sp4-desc':'Un tavolino con due sedie dove rilassarvi, con vista che affaccia direttamente sul giardino condominiale.',
-    'tag-ac':'Aria condizionata','tag-heat':'Riscaldamento','tag-tv':'Smart TV','tag-safe':'Cassaforte','tag-dw':'Lavastoviglie','tag-oven':'Forno','tag-micro':'Microonde','tag-coffee':'Macchinetta caffè','tag-shower':'Doccia','tag-hairdryer':'Asciugacapelli','tag-iron':'Ferro da stiro','tag-wash':'Lavatrice','tag-balc':'Balcone / Terrazzo',
+    'tag-ac':'Aria condizionata','tag-heat':'Riscaldamento','tag-tv':'Smart TV','tag-safe':'Cassaforte','tag-dw':'Lavastoviglie','tag-oven':'Forno','tag-micro':'Microonde','tag-coffee':'Macchinetta caffè (Moka)','tag-shower':'Doccia','tag-hairdryer':'Asciugacapelli','tag-iron':'Ferro da stiro','tag-wash':'Lavatrice','tag-balc':'Balcone / Terrazzo',
     'ph-luoghi-eye':'Esplora Milano','ph-luoghi-title':'Luoghi',
     'pl1-name':'⛪ Duomo &amp; Castello Sforzesco','pl1-desc':'Il cuore di Milano: la Cattedrale simbolo della città e il maestoso castello rinascimentale, a circa 10-11 km da casa.','pl1-how':'🚶 Cammina fino alla fermata metro <strong>Sesto Rondò</strong> (Linea Rossa M1) → scendi direttamente a <strong>Duomo</strong>. Tragitto ~35-40 minuti.<br>🚗 In auto ~20-30 minuti (attenzione: il Duomo è in zona ZTL Area C).',
     'pl2-name':'🌳 Parco di Monza','pl2-desc':'Uno dei parchi cintati più grandi d\'Europa, a circa 10 km da casa. Perfetto per una passeggiata o un giro in bici.','pl2-how':'🚗 In auto ~15-20 minuti.<br>🚆 In treno (da Sesto San Giovanni a Monza FS) + autobus ~30-40 minuti.',
@@ -647,7 +651,8 @@ const T = {
     'reveal-keys-lbl':'See the set of keys',
     'txt-access-2':'To access the apartment itself, we\'ll send you a <strong>code</strong> to enter on the door handle keypad, used both entering and leaving.',
     'reveal-code-lbl':'See where to enter the code',
-    'lbl-parking':'Parking','txt-parking':'Parking is <strong>free on the street</strong>, right outside. Please always check the signs: parking is forbidden on Viale Italia for street cleaning, and on Friday evenings on the Via Ravasi side (for Saturday morning\'s local market). Don\'t leave your car in restricted zones — traffic wardens will tow it.',
+    'lbl-parking':'Parking','txt-parking':'Parking is <strong>free on the street</strong>, right outside. Please always check the street signs for no-parking zones (on Viale Italia, no parking on <strong>Friday mornings, 8-11 AM</strong>, for street cleaning). On <strong>Friday evenings</strong>, no parking on the Via Ravasi side (for Saturday morning\'s local market). Don\'t leave your car in restricted zones — traffic wardens will tow it.',
+    'reveal-parking-lbl':'See the street signs',
     'lbl-pwd':'Password',
     'lbl-rules':'House Rules',
     'r1t':'Quiet Hours','r1d':'From midnight to 7:00 AM please keep noise levels low.',
@@ -671,9 +676,9 @@ const T = {
     'ph1':'📷 Main bedroom photo — to be added','ph2':'📷 Kitchen photo — to be added','ph3':'📷 Bathroom photo — to be added','ph4':'📷 Balcony/view photo — to be added',
     'sp1-name':'Bedrooms','sp1-desc':'2 bedrooms: one with a <strong>king-size bed</strong>, one small room with <strong>bunk beds</strong>. The living room also has a comfortable <strong>double sofa bed</strong>.',
     'sp2-name':'Kitchen','sp2-desc':'Fully equipped (dishes, pots, etc). You\'ll find <strong>oil, salt, tea, moka coffee, sugar</strong> and a bottle of water in the fridge for your arrival.',
-    'sp3-name':'Bathroom','sp3-desc':'Equipped with a shower.',
+    'sp3-name':'Bathroom','sp3-desc':'Equipped with a shower. Toiletry kits (shower gel and shampoo) are not provided.',
     'sp4-name':'Balcony','sp4-desc':'A small table with two chairs to relax, with a view directly over the shared condominium garden.',
-    'tag-ac':'Air conditioning','tag-heat':'Heating','tag-tv':'Smart TV','tag-safe':'Safe','tag-dw':'Dishwasher','tag-oven':'Oven','tag-micro':'Microwave','tag-coffee':'Coffee machine','tag-shower':'Shower','tag-hairdryer':'Hairdryer','tag-iron':'Iron','tag-wash':'Washing machine','tag-balc':'Balcony / Terrace',
+    'tag-ac':'Air conditioning','tag-heat':'Heating','tag-tv':'Smart TV','tag-safe':'Safe','tag-dw':'Dishwasher','tag-oven':'Oven','tag-micro':'Microwave','tag-coffee':'Coffee machine (Moka pot)','tag-shower':'Shower','tag-hairdryer':'Hairdryer','tag-iron':'Iron','tag-wash':'Washing machine','tag-balc':'Balcony / Terrace',
     'ph-luoghi-eye':'Explore Milan','ph-luoghi-title':'Places',
     'pl1-name':'⛪ Duomo &amp; Sforza Castle','pl1-desc':'The heart of Milan: the Cathedral, symbol of the city, and the majestic Renaissance castle, about 10-11 km from home.','pl1-how':'🚶 Walk to <strong>Sesto Rondò</strong> metro stop (Red Line M1) → get off directly at <strong>Duomo</strong>. About 35-40 minutes.<br>🚗 By car ~20-30 minutes (note: the Duomo is in the ZTL Area C restricted zone).',
     'pl2-name':'🌳 Monza Park','pl2-desc':'One of the largest walled parks in Europe, about 10 km from home. Perfect for a walk or a bike ride.','pl2-how':'🚗 By car ~15-20 minutes.<br>🚆 By train (from Sesto San Giovanni to Monza FS) + bus ~30-40 minutes.',
